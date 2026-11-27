@@ -1,0 +1,17 @@
+# Plantilla de configuración SearXNG (instalada por scripts/install.sh)
+# El secret se genera aleatorio EN TU MÁQUINA durante la instalación.
+# No subas tu settings.yml real con secret a ningún repo.
+use_default_settings: true
+
+server:
+  # Obligatorio: firma interna de la instancia (lo genera install.sh)
+  secret_key: "CAMBIAME-SE-GENERA-EN-INSTALL"
+  # Sin limiter: uso local por API (el limiter es para instancias públicas)
+  limiter: false
+  image_proxy: false
+
+search:
+  # json es lo que consume la tool web_search del asistente
+  formats:
+    - html
+    - json

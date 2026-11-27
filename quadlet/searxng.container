@@ -1,0 +1,15 @@
+# Wave 109/112 de giskard-assistant: este contenedor es el motor de web_search
+# systemd user unit — instalar con: cp searxng.container ~/.config/containers/systemd/ && systemctl --user daemon-reload
+# (podman systemd generator: el nombre del servicio es searxng.service)
+
+[Container]
+Image=docker.io/searxng/searxng:latest
+ContainerName=searxng
+PublishPort=8888:8080
+Volume=%h/.config/searxng:/etc/searxng:Z
+
+[Service]
+Restart=on-failure
+
+[Install]
+WantedBy=default.target
