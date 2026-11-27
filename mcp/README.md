@@ -32,16 +32,29 @@ BCF + grafo). Instalarlos por MCP sería duplicado.
    agranda la superficie de prompt injection.
 4. **Read-only primero**; write solo tras auditar el server.
 
-## Guía: mcp-searxng contra tu instancia local
+## Guía: mcp-searxng contra tu instancia local (probado end-to-end)
 
-Con el SearXNG de este repo corriendo (`localhost:8888`):
+Con el SearXNG de este repo corriendo (`localhost:8888`), en
+**giskard-assistant → pestaña MCP → Add Server**:
 
-1. En tu cliente MCP (giskard-assistant → pestaña MCP → Add Server):
-   - **Comando**: `npx -y mcp-searxng`
-   - **Env**: `SEARXNG_URL=http://localhost:8888`
-2. Activá el server y habilitá la tool `search`.
-3. Probá pidiéndole al modelo: "busca paracetamol chile" — el call MCP va a
-   tu SearXNG y vuelve con resultados JSON.
+| Campo | Valor |
+|---|---|
+| Nombre | `searxng-local` |
+| Tipo | `stdio` |
+| Command/URL | `env SEARXNG_URL=http://localhost:8888 npx -y mcp-searxng` |
+
+> El truco `env VAR=x comando` es necesario porque el spawn del cliente MCP
+> corre con `shell:false` y sin env propio (protección anti-inyección) —
+> `/usr/bin/env` hace de wrapper legítimo para pasarle la URL de TU instancia.
+
+1. Activá el server y habilitá las tools: `searxng_web_search`,
+   `searxng_search_suggestions`, `searxng_instance_info`, `web_url_read`.
+2. Probá pidiéndole al modelo: "busca bioequivalentes farmacias chile" —
+   el call MCP va a tu SearXNG y vuelve con resultados JSON.
+
+**Verificación end-to-end (2026-11-27)**: handshake MCP + tools/list +
+tools/call contra la instancia local — resultados reales de
+cruzverde.cl/degrees con motores duckduckgo+google.
 
 ## Por qué NO usar un MCP público de búsqueda por defecto
 
